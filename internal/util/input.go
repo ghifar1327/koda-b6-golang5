@@ -1,10 +1,11 @@
 package util
 
 import (
+	"bufio"
 	"fmt"
+	"os"
 	"strconv"
 	"strings"
-
 )
 
 func ReadString(prompt string)string{
@@ -33,4 +34,10 @@ func ReadInt(prompt string)int{
 		}
 		return number
 	}
+}
+
+func ReadEnter(prompt string){
+	fmt.Print(prompt)
+	reader := bufio.NewReader(os.Stdin)
+	reader.ReadString('\n')
 }
