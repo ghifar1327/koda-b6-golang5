@@ -2,7 +2,7 @@ package auth
 
 import (
 	"fmt"
-	"minitask5/internal/util"
+	"minitask5/internal/utils"
 )
 
 func AuthUser(){
@@ -15,7 +15,7 @@ func AuthUser(){
 		case 1:
 			Register()
 		case 2 : 
-			fmt.Println("Login")
+			Login()
 		case 99 :
 			return
 		default:
