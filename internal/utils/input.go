@@ -29,13 +29,32 @@ func ReadInt(prompt string)int{
 		fmt.Scanln(&input)
 		number, err := strconv.Atoi(strings.TrimSpace(input))
 		if err != nil{
-			fmt.Printf("input harus berupa angka")
+			fmt.Printf("input harus berupa angka: ")
 			continue
 		}
 		return number
 	}
 }
 
+func Confirm(prompt string) bool {
+	for {
+		fmt.Print(prompt + " (y/n): ")
+
+		var input string
+		fmt.Scanln(&input)
+
+		input = strings.ToLower(strings.TrimSpace(input))
+
+		if input == "y" {
+			return true
+		}
+		if input == "n" {
+			return false
+		}
+
+		fmt.Println("Masukkan y atau n")
+	}
+}
 func ReadEnter(prompt string){
 	fmt.Print(prompt)
 	reader := bufio.NewReader(os.Stdin)
