@@ -2,11 +2,14 @@ package util
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
+
 )
 
-func ReadString()string{
+func ReadString(prompt string)string{
 	for{
+		fmt.Print(prompt)
 		var input string
 		fmt.Scanln(&input)
 		input = strings.TrimSpace(input)
@@ -15,5 +18,19 @@ func ReadString()string{
 			continue
 		}
 		return input
+	}
+}
+
+func ReadInt(prompt string)int{
+	for{
+		fmt.Print(prompt)
+		var input string
+		fmt.Scanln(&input)
+		number, err := strconv.Atoi(strings.TrimSpace(input))
+		if err != nil{
+			fmt.Printf("input harus berupa angka")
+			continue
+		}
+		return number
 	}
 }
