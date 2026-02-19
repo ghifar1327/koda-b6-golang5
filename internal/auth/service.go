@@ -2,7 +2,7 @@ package auth
 
 import (
 	"fmt"
-	"minitask5/internal/util"
+	util "minitask5/internal/utils"
 )
 var users []User
 
@@ -35,4 +35,23 @@ func Register() {
 	users = append(users, form)
 	fmt.Println("Register berhasil untuk:", form.FirstName)
 	fmt.Println(users)
+}
+
+func Login(){
+	for{
+		email := util.ReadString("masukan email: ")
+		password := util.ReadString("masukan password: ")
+		for _ ,user := range users{
+			if user.Email == email && user.Password == password {
+				fmt.Print("selamat datang ", user.FirstName)
+				util.ReadEnter("tekan Enter untuk dari program keluar program")
+				return
+			}
+		}
+		fmt.Println("email atau pasword salah")
+		try := util.Confirm("Coba lagi?")
+		if !try{
+			return
+		}
+	}
 }
