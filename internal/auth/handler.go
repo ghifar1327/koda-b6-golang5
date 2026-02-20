@@ -9,6 +9,7 @@ func AuthUser(){
 	for{
 		fmt.Println("1. Register")
 		fmt.Println("2. Login")
+		fmt.Println("3. Login")
 		fmt.Println("99. Exit")
 		chose := util.ReadInt("masukan input: ")
 		switch chose {
@@ -16,6 +17,8 @@ func AuthUser(){
 			Register()
 		case 2 : 
 			Login()
+		case 3 :
+			ForgotPassword()
 		case 99 :
 			return
 		default:
