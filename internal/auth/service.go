@@ -55,3 +55,24 @@ func Login(){
 		}
 	}
 }
+
+func ForgotPassword() {
+	email := util.ReadString("Masukan email: ")
+
+	for i := range users {
+		if users[i].Email == email {
+			newPassword := util.ReadString("Masukan password baru: ")
+			confirmPassword := util.ReadString("Konfirmasi password: ")
+
+			if newPassword == confirmPassword {
+				users[i].Password = newPassword
+				fmt.Println("Password berhasil diganti...")
+			} else {
+				fmt.Println("Password tidak sama!")
+			}
+			return
+		}
+	}
+
+	fmt.Println("Email tidak ditemukan!")
+}
