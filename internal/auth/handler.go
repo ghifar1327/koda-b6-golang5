@@ -9,7 +9,7 @@ func AuthUser(){
 	for{
 		fmt.Println("1. Register")
 		fmt.Println("2. Login")
-		fmt.Println("3. Login")
+		fmt.Println("3. Forgot Password")
 		fmt.Println("99. Exit")
 		chose := util.ReadInt("masukan input: ")
 		switch chose {
